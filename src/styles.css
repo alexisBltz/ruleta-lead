@@ -1,0 +1,802 @@
+/* ─────────────────────────────────────────
+   FONTS – Grift (igual que lead-line)
+───────────────────────────────────────── */
+@font-face {
+  font-family: "Grift";
+  src: url("/fonts/Grift-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Grift";
+  src: url("/fonts/Grift-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Grift";
+  src: url("/fonts/Grift-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Grift";
+  src: url("/fonts/Grift-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Grift";
+  src: url("/fonts/Grift-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────── */
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(220 30% 14%);
+  --lead-magenta:   #D719AE;
+  --lead-magenta-2: hsl(330 85% 45%);
+  --lead-purple:    hsl(280 60% 40%);
+  --lead-red:       hsl(350 90% 55%);
+  --lead-navy:      hsl(220 50% 12%);
+  --lead-navy-mid:  hsl(220 45% 18%);
+  --lead-gray:      hsl(0 0% 96%);
+  --muted:          hsl(220 12% 46%);
+  --border:         hsl(220 18% 88%);
+
+  --gradient-primary: linear-gradient(135deg, hsl(280 70% 40%) 0%, hsl(340 85% 50%) 50%, hsl(350 90% 55%) 100%);
+  --gradient-surface: linear-gradient(145deg, hsl(0 0% 100% / 0.95) 0%, hsl(0 0% 100% / 0.9) 100%);
+  --gradient-btn:   linear-gradient(90deg, #D719AE 0%, hsl(350 90% 55%) 100%);
+  --gradient-hero:  linear-gradient(135deg, hsl(280 65% 30%) 0%, hsl(330 80% 40%) 55%, hsl(345 90% 48%) 100%);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  font-family: "Grift", sans-serif;
+  color: var(--foreground);
+  background:
+    radial-gradient(ellipse at 6% 8%,  hsl(330 85% 45% / 0.16) 0%, transparent 42%),
+    radial-gradient(ellipse at 94% 92%, hsl(280 60% 40% / 0.16) 0%, transparent 40%),
+    linear-gradient(175deg, hsl(220 40% 97%) 0%, hsl(0 0% 100%) 100%);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ─────────────────────────────────────────
+   TOP NAV
+───────────────────────────────────────── */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: hsl(0 0% 100% / 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 16px hsl(220 40% 12% / 0.05);
+}
+
+.topnav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-logo {
+  height: 30px;
+  width: auto;
+}
+
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--gradient-hero);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+}
+
+/* ─────────────────────────────────────────
+   HERO HEADER
+───────────────────────────────────────── */
+.hero-card {
+  position: relative;
+  background: var(--gradient-hero);
+  overflow: hidden;
+  padding: 3rem 1.5rem 2.6rem;
+}
+
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 55%, hsl(330 85% 65% / 0.22) 0%, transparent 52%),
+    radial-gradient(circle at 80% 25%, hsl(280 70% 55% / 0.18) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.hero-bg-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 44%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.14;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.9rem;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hero-eyebrow-line {
+  height: 1px;
+  width: 32px;
+  background: linear-gradient(to right, transparent, hsl(0 0% 100% / 0.55));
+}
+
+.hero-eyebrow span {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(0 0% 100% / 0.65);
+}
+
+.hero-title {
+  text-align: right;
+  line-height: 1;
+}
+
+.hero-title-lead {
+  display: block;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  color: hsl(0 0% 100% / 0.9);
+  letter-spacing: -0.01em;
+}
+
+.hero-title-main {
+  display: block;
+  font-size: clamp(3.2rem, 7vw, 5.5rem);
+  font-weight: 900;
+  color: white;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+}
+
+.hero-subtitle {
+  font-size: clamp(0.88rem, 1.3vw, 1rem);
+  color: hsl(0 0% 100% / 0.68);
+  font-weight: 400;
+  text-align: right;
+  line-height: 1.55;
+}
+
+.brand-logo {
+  height: 38px;
+  width: auto;
+}
+
+/* ─────────────────────────────────────────
+   LAYOUT
+───────────────────────────────────────── */
+.page-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  width: min(1200px, 94vw);
+  margin: 1.8rem auto 2.5rem;
+}
+
+.app-grid {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: start;
+}
+
+/* ─────────────────────────────────────────
+   CARDS
+───────────────────────────────────────── */
+.wheel-card,
+.panel-card {
+  border-radius: 22px;
+  border: 1px solid hsl(220 20% 87%);
+  background: hsl(0 0% 100% / 0.94);
+  box-shadow: 0 18px 54px hsl(220 45% 18% / 0.1);
+  backdrop-filter: blur(6px);
+  padding: 1.4rem;
+}
+
+/* ─────────────────────────────────────────
+   WHEEL WRAPPER
+───────────────────────────────────────── */
+.wheel-wrapper {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto;
+  /* Extra top space for the pointer that sits above the rim */
+  padding-top: 22px;
+}
+
+.pointer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 30px solid var(--lead-navy);
+  z-index: 10;
+  filter: drop-shadow(0 5px 8px hsl(220 40% 10% / 0.45));
+}
+
+/* aspect-ratio container that fills wheel-wrapper */
+.wheel-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.wheel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 12px solid hsl(0 0% 100%);
+  box-shadow:
+    inset 0 0 0 2px hsl(0 0% 100% / 0.8),
+    0 18px 40px hsl(220 30% 18% / 0.22);
+  /* No transition by default — prevents the wheel from animating backward on reset */
+  transition: none;
+  overflow: hidden;
+}
+
+/* Transition only while actively spinning */
+.wheel.spinning {
+  transition: transform 5s cubic-bezier(0.12, 0.95, 0.16, 1);
+}
+
+.wheel::after {
+  content: "LEAD";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 0.98rem;
+  letter-spacing: 0.08em;
+  color: white;
+  background: var(--gradient-primary);
+  border: 6px solid white;
+  box-shadow: 0 6px 20px hsl(220 30% 18% / 0.22);
+  z-index: 5;
+}
+
+/* ─── Segment labels ──────────────────────
+   Each label fills the entire wheel circle and is rotated
+   around the center to the segment's MID-ANGLE.
+   The text sits at the top (padding-top pushes it inward
+   from the rim), so after rotation it lands at the outer
+   portion of the correct segment — no JS pixel math needed.
+──────────────────────────────────────── */
+.segment-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 14%;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.segment-label-text {
+  display: block;
+  width: 68px;
+  text-align: center;
+  font-size: clamp(0.5rem, 1vw, 0.72rem);
+  font-weight: 700;
+  color: hsl(220 40% 14%);
+  line-height: 1.15;
+  text-shadow: 0 1px 3px hsl(0 0% 100% / 0.5);
+  white-space: normal;
+  word-break: break-word;
+}
+
+.empty-wheel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: hsl(220 12% 45%);
+  font-weight: 600;
+}
+
+.controls-row {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.72rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn.primary {
+  color: white;
+  background: linear-gradient(90deg, var(--lead-magenta) 0%, var(--lead-red) 100%);
+}
+
+.btn.secondary {
+  color: var(--lead-navy);
+  background: hsl(0 0% 100%);
+  border: 1px solid hsl(220 20% 84%);
+}
+
+.btn.full {
+  margin-top: 0.8rem;
+  width: 100%;
+}
+
+.winner-box {
+  margin-top: 1rem;
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  align-items: center;
+  border: 1.5px solid hsl(220 18% 88%);
+  background: hsl(220 30% 98%);
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.winner-box.has-winner {
+  border-color: hsl(330 85% 45% / 0.45);
+  background: hsl(330 80% 97%);
+  box-shadow: 0 4px 20px hsl(330 85% 45% / 0.12);
+}
+
+.winner-box span {
+  font-size: 0.88rem;
+  color: hsl(220 20% 40%);
+  font-weight: 600;
+}
+
+.winner-box strong {
+  color: var(--lead-magenta);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+/* ─────────────────────────────────────────
+   WINNER MODAL
+───────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(220 40% 8% / 0.6);
+  backdrop-filter: blur(7px);
+  animation: fadeIn 0.22s ease both;
+}
+
+.modal-card {
+  position: relative;
+  width: min(460px, 88vw);
+  border-radius: 28px;
+  overflow: hidden;
+  background: white;
+  box-shadow:
+    0 40px 100px hsl(220 40% 10% / 0.28),
+    0 0 0 1.5px hsl(330 70% 75% / 0.35);
+  animation: modalPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.modal-strip {
+  height: 7px;
+  background: var(--gradient-primary);
+}
+
+.modal-body {
+  padding: 2.2rem 2rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.modal-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 10px hsl(330 85% 45% / 0.1), 0 0 0 22px hsl(330 85% 45% / 0.05);
+  animation: pulseRing 1.8s ease infinite;
+  flex-shrink: 0;
+}
+
+.modal-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lead-magenta);
+  margin-bottom: -0.2rem;
+}
+
+.modal-winner-name {
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.modal-winner-name span {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.modal-sub {
+  font-size: 0.86rem;
+  color: var(--muted);
+  max-width: 28ch;
+  line-height: 1.5;
+}
+
+.modal-close {
+  margin-top: 0.5rem;
+}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+.site-footer {
+  background: var(--gradient-hero);
+  padding: 1.5rem 1.5rem;
+  border-top: 1px solid hsl(0 0% 100% / 0.08);
+}
+
+.site-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-copy {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: hsl(0 0% 100% / 0.5);
+}
+
+.footer-lead {
+  font-size: 0.68rem;
+  color: hsl(0 0% 100% / 0.3);
+  margin-top: 0.18rem;
+}
+
+.footer-logo {
+  height: 24px;
+  opacity: 0.7;
+}
+
+/* ─────────────────────────────────────────
+   KEYFRAMES
+───────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.76) translateY(18px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+@keyframes pulseRing {
+  0%, 100% { box-shadow: 0 0 0 10px hsl(330 85% 45% / 0.1),  0 0 0 22px hsl(330 85% 45% / 0.05); }
+  50%       { box-shadow: 0 0 0 14px hsl(330 85% 45% / 0.18), 0 0 0 30px hsl(330 85% 45% / 0.08); }
+}
+
+@media (max-width: 980px) {
+  .app-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wheel-wrapper {
+    max-width: 430px;
+  }
+
+  .hero-inner {
+    align-items: center;
+  }
+
+  .hero-title,
+  .hero-subtitle {
+    text-align: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .wheel-card,
+  .panel-card {
+    border-radius: 16px;
+  }
+
+  .wheel-wrapper {
+    max-width: 300px;
+  }
+
+  .hero-card {
+    padding: 2.2rem 1.2rem 1.8rem;
+  }
+
+  .hero-title-main { font-size: 3rem; }
+  .hero-title-lead { font-size: 1.9rem; }
+
+  .winner-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .modal-body {
+    padding: 1.8rem 1.4rem 1.5rem;
+  }
+
+  .site-footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.panel-card h2,
+.panel-card h3 {
+  margin: 0;
+}
+
+/* ── Panel sections ── */
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.panel-section + .panel-section {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid hsl(220 18% 90%);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid hsl(220 20% 84%);
+  border-radius: 999px;
+  background: hsl(0 0% 100%);
+  color: hsl(220 25% 30%);
+  font: 600 0.78rem/1 "Grift", sans-serif;
+  padding: 0.38rem 0.7rem;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: hsl(220 20% 96%);
+  transform: translateY(-1px);
+}
+
+.icon-btn.danger {
+  border-color: hsl(350 70% 82%);
+  color: hsl(350 70% 38%);
+}
+
+.icon-btn.danger:hover:not(:disabled) {
+  background: hsl(350 80% 97%);
+  color: hsl(350 75% 32%);
+}
+
+.icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin: 0 0 0.75rem;
+  color: hsl(220 15% 45%);
+  font-size: 0.85rem;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 220px;
+  border-radius: 12px;
+  border: 1px solid hsl(220 20% 83%);
+  padding: 0.8rem;
+  font-family: inherit;
+  background: white;
+}
+
+textarea:focus {
+  outline: 2px solid hsl(330 85% 45% / 0.35);
+  outline-offset: 1px;
+}
+
+.stats {
+  margin-top: 0.95rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.stats div {
+  border: 1px solid hsl(220 20% 85%);
+  border-radius: 12px;
+  padding: 0.66rem 0.74rem;
+  background: white;
+}
+
+.stats span {
+  display: block;
+  font-size: 0.8rem;
+  color: hsl(220 16% 41%);
+}
+
+.stats strong {
+  font-size: 1.2rem;
+}
+
+.winners-list {
+  margin: 0.5rem 0 0;
+  padding-left: 0;
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.winners-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  background: hsl(220 30% 99%);
+  border: 1px solid hsl(220 18% 92%);
+}
+
+.winner-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  color: white;
+  background: var(--gradient-primary);
+}
+
+.winners-list .placeholder {
+  background: none;
+  border-color: transparent;
+  color: hsl(220 12% 52%);
+  font-style: italic;
+  font-size: 0.88rem;
+}
